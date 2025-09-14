@@ -1,0 +1,88 @@
+<nz-spin [nzSpinning]="loading['data']">
+    <!-- Sessão: Usuário -->
+    <nz-card class="card mb-2">
+      <nz-descriptions
+        nzTitle="Usuário"
+        nzLayout="horizontal"
+        nzBordered
+        nzSize="small"
+        [nzColumn]="3"
+        class="mb-3">
+        <nz-descriptions-item nzTitle="Username">
+          {{ user?.username || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Email">
+          {{ user?.email || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Status">
+          <nz-tag [nzColor]="user?.status ? 'green' : 'red'">
+            {{ user?.status ? 'AC' : 'PD' }}
+          </nz-tag>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-card>
+    <!-- Sessão: Pessoa -->
+    <nz-card class="card mb-2">
+      <nz-descriptions
+        nzTitle="Pessoa"
+        nzLayout="horizontal"
+        nzBordered
+        nzSize="small"
+        [nzColumn]="3"
+        class="mb-3">
+        <nz-descriptions-item nzTitle="Nome">
+          {{ person?.name || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="CPF">
+          {{ person?.cpf || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Telefone">
+          {{ person?.phone || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Data de Nascimento">
+          {{ person?.birthday | date:'dd/MM/yyyy' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Tipo de Pessoa">
+          {{ person?.person_type || '-' }}
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-card>
+    <!-- Sessão: Endereço -->
+    <nz-card class="card mb-2">
+      <nz-descriptions
+        nzTitle="Endereço"
+        nzLayout="horizontal"
+        nzBordered
+        nzSize="small"
+        [nzColumn]="3">
+        <nz-descriptions-item nzTitle="CEP">
+          {{ address.postal_code || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Logradouro">
+          {{ address?.street || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Número">
+          {{ address?.number || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Bairro">
+          {{ address?.district || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Complemento">
+          {{ address?.complement || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Referência">
+          {{ address?.reference || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Cidade/UF">
+          {{ address?.city?.name || '-' }}/{{ address?.state?.uf || '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="País">
+          {{ address?.country || '-' }}
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-card>
+</nz-spin>
+
+<ng-template #emptyTemplate>
+  <nz-empty></nz-empty>
+</ng-template>

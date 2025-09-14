@@ -1,0 +1,40 @@
+<div *nzModalTitle>
+  <h4>Confirmação de Email</h4>
+</div>
+<nz-spin nzTip="Carregando..." [nzSpinning]="loading['submitting']">
+  <div nz-modal-content>
+    <form nz-form [formGroup]="verifyEmailForm">
+      <p>
+        Um código de verificação foi enviado para: <strong>{{ maskedEmail }}</strong>
+      </p>
+      <nz-form-item>
+        <nz-form-control nzErrorTip="Por favor, insira o código de verificação.">
+          <input nz-input placeholder="Código de Verificação" formControlName="verificationCode" />
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+    <re-captcha id="verify-email" #captchaElem (resolved)="confirmEmail($event)"></re-captcha>
+  </div>
+  <div nz-modal-footer class="d-flex flex-row justify-content-between">
+    <button
+      nz-button
+      nzType="default"
+      (click)="sendCode()"
+      [disabled]="!canResend"
+      [counter]="60"
+      [reinit]="reinitObservable$"
+      (value)="onCounterChange($event)"
+      (done)="onCounterDone()">
+      <span *ngIf="!canResend; else resendButtonTemplate"> Aguarde {{ timeLeft }}s </span>
+    </button>
+    <ng-template #resendButtonTemplate> Reenviar Código </ng-template>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="captchaElem.execute()"
+      [disabled]="!verifyEmailForm.valid"
+      [nzLoading]="loading['save']">
+      Confirmar
+    </button>
+  </div>
+</nz-spin>

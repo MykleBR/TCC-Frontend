@@ -1,0 +1,7 @@
+<nz-spin [nzSpinning]="loading['data']">
+
+</nz-spin>
+
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

@@ -1,0 +1,26 @@
+.user-btn {
+  background-color: transparent;
+  border: none;
+
+  i {
+    color: white;
+    font-size: xx-large;
+  }
+}
+
+.user-name {
+  color: white;
+}
+
+[nz-menu] {
+  min-width: 150px;
+}
+
+.fa-bell {
+  color: white;
+  font-size: 22px;
+}
+
+nz-dropdown-menu * {
+  background-color: white;
+}

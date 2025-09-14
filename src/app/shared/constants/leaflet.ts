@@ -1,0 +1,3 @@
+export const LEAFLET_DEFAULT_FLY_TO_DURATION = 2
+
+export const LEAFLET_DEFAULT_ZOOM_IN = 19

@@ -1,0 +1,8 @@
+// src/assets/scss/_map.scss
+.leaflet-control-layers-overlays {
+  label {
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

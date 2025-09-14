@@ -1,0 +1,10 @@
+<nz-breadcrumb [nzSeparator]="separatorTpl">
+  <nz-breadcrumb-item
+    *ngFor="let breadcrumb of breadcrumbs; let idx = index"
+    [ngClass]="{ active: idx == breadcrumbs.length - 1 }">
+    <a [routerLink]="breadcrumb.url">
+      {{ cachedName(breadcrumb.title) | async }}
+    </a>
+  </nz-breadcrumb-item>
+</nz-breadcrumb>
+<ng-template #separatorTpl><i nz-icon nzType="double-right"></i></ng-template>

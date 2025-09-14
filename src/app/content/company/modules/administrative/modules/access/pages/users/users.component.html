@@ -1,0 +1,105 @@
+<!-- src/app/content/company/modules/admin/modules/access/pages/users/users.component.html -->
+<div class="w-100 d-flex flex-column">
+  <div class="w-100 d-flex flex-row">
+    <nz-input-group [nzPrefix]="prefixIconSearch">
+      <input type="text" [formControl]="searcherForm" nz-input placeholder="Procurar..." />
+    </nz-input-group>
+    <button
+      nz-tooltip
+      nzTooltipTitle="Adicionar usuário"
+      nz-button
+      nzType="primary"
+      nzShape="circle"
+      class="ms-2 btn-right"
+      (click)="editUser()">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+  <ng-template #prefixIconSearch>
+    <i class="fas fa-search"></i>
+  </ng-template>
+
+  <nz-table
+    #basicTable
+    [nzData]="data?.rows"
+    [nzFrontPagination]="false"
+    [(nzPageIndex)]="pageIdx"
+    [nzTotal]="data?.count"
+    [nzShowQuickJumper]="data?.count > 100"
+    [nzPageSize]="pageSize"
+    (nzPageIndexChange)="loadData()"
+    class="mt-3"
+    [nzNoResult]="noResultTemplate"
+    [nzLoading]="loading['users']">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="text-center d-none d-sm-table-cell">Status</th>
+        <th class="text-center d-none d-sm-table-cell">Grupos</th>
+        <th class="text-end"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of basicTable.data">
+        <td class="text-center">
+          <div class="d-flex flex-column align-items-start">
+            <strong>{{ row.name }}</strong>
+            <small>{{ row.email }}</small>
+          </div>
+        </td>
+        <td class="text-center">
+          <ng-container *ngIf="row.companies[0] as company">
+            <nz-tag
+              *ngIf="company.status as status"
+              [nzColor]="{
+                AC: 'success',
+                PD: 'warning',
+                BK: 'error'
+              }[status]">
+              {{ status }}
+            </nz-tag>
+          </ng-container>
+        </td>
+        <td class="text-center">
+          <ng-container *ngFor="let group of row.groups">
+            <nz-tag nzColor="blue">{{ group.name }}</nz-tag>
+          </ng-container>
+        </td>
+        <td class="text-end">
+          <button
+            *ngIf="row.status === 'PD'"
+            class="ms-2"
+            nz-button
+            nzShape="circle"
+            [nzLoading]="loading['resend_' + row.id]"
+            (click)="resendInvite(row.id)">
+            <i nz-icon nzType="mail"></i>
+          </button>
+          <button
+            class="ms-2"
+            nz-button
+            nzShape="circle"
+            nzType="primary"
+            (click)="editUser(row.id)">
+            <i nz-icon nzType="edit"></i>
+          </button>
+          <button
+            class="ms-2"
+            nz-button
+            nzShape="circle"
+            nzDanger
+            (click)="removeUser(row.id)"
+            [nzLoading]="loading[' delete_user' + row.id]">
+            <i nz-icon nzType="delete"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>
+<ng-template #noResultTemplate>
+  <div class="text-center text-muted py-3">
+    <i class="fas fa-users-slash fa-2x mb-2"></i>
+    <p>Nenhum usuário encontrado. Crie um novo usuario para começar.</p>
+  </div>
+</ng-template>

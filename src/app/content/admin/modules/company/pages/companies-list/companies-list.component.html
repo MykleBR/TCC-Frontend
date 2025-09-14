@@ -1,0 +1,67 @@
+<nz-card class="card">
+  <form [formGroup]="searcherForm" class="w-100 d-flex flex-row">
+    <nz-input-group [nzPrefix]="prefixIconSearch">
+      <input type="text" nz-input placeholder="Procurar..." formControlName="name" />
+    </nz-input-group>
+    <button nz-button nzType="primary" nzShape="circle" class="btn-1 btn-top-right" (click)="editCompany()">
+      <i class="fas fa-plus"></i>
+    </button>
+    <ng-template #prefixIconSearch>
+      <i class="fas fa-search"></i>
+    </ng-template>
+  </form>
+
+  <nz-table
+    #basicTable
+    nzSize="small"
+    [nzData]="companies?.rows"
+    [nzFrontPagination]="false"
+    [(nzPageIndex)]="pageIdx"
+    [nzTotal]="companies?.count"
+    [nzShowQuickJumper]="companies?.count > 100"
+    [nzNoResult]="noResultTemplate"
+    [nzPageSize]="pageSize"
+    (nzPageIndexChange)="loadData()"
+    class="mt-3"
+    [nzLoading]="loading['data']">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th class="text-center">
+          <div class="d-flex flex-row justify-content-center">
+            <div class="d-flex flex-row align-items-center justify-content-center">
+              <span class="me-2">Status</span>
+              <i nz-icon nzType="info-circle" nzTheme="fill"></i>
+            </div>
+          </div>
+        </th>
+        <th class="text-end"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of basicTable.data" [routerLink]="['.', data.id]" class="clickable">
+        <td>
+          <div class="d-flex flex-column">
+            <div class="d-flex flex-row">
+              <strong>{{ data.fantasy_name }}</strong>
+            </div>
+            <small>{{ data.social_reason}}</small>
+          </div>
+        </td>
+        <td class="text-center">
+        </td>
+        <td class="text-end">
+          <button nzShape="circle" nz-button nzType="primary" (click)="editCompany(data.id); $event.stopPropagation()">
+            <i nz-icon nzType="edit"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>
+<ng-template #noResultTemplate>
+  <div class="text-center text-muted py-3">
+    <i class="fas fa-users-slash fa-2x mb-2"></i>
+    <p>Nenhum empresa encontrada. Crie uma nova empresa para começar.</p>
+  </div>
+</ng-template>

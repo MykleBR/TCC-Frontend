@@ -1,0 +1,33 @@
+<nz-layout class="h-100">
+  <nz-header>
+    <app-header></app-header>
+  </nz-header>
+  <nz-layout>
+    <nz-sider *ngIf="!isMobileView" [nzWidth]="220">
+      <app-sidebar></app-sidebar>
+    </nz-sider>
+
+    <nz-drawer
+      *ngIf="isMobileView"
+      [nzClosable]="false"
+      [nzWrapClassName]="'mobileMenu'"
+      [nzVisible]="isMobileMenuOpen"
+      nzPlacement="left"
+      (nzOnClose)="toggleMobileMenu()"
+      [nzWidth]="240">
+      <ng-container *nzDrawerContent>
+        <app-sidebar></app-sidebar>
+      </ng-container>
+    </nz-drawer>
+
+    <nz-layout>
+      <perfect-scrollbar class="content-container" [config]="{ suppressScrollX: false }">
+        <nz-content class="p-3">
+          <app-breadcrumb></app-breadcrumb>
+          <router-outlet></router-outlet>
+        </nz-content>
+      </perfect-scrollbar>
+      <!-- <nz-footer>footer</nz-footer> -->
+    </nz-layout>
+  </nz-layout>
+</nz-layout>

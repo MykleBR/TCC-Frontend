@@ -1,0 +1,65 @@
+<!-- src/app/modules/company/pages/company-details/company-details.component.html -->
+<nz-spin [nzSpinning]="loading['data']">
+  <div class="w-100 d-flex flex-column flex-md-row position-relative">
+    <div nz-col [nzSpan]="24" [nzMd]="8" [nzXl]="6">
+      <nz-card class="card" [nzLoading]="loading['details']">
+        <div class="w-100 d-flex flex-column align-items-center">
+          <div class="position-relative">
+            <nz-avatar class="clickable" [nzSize]="64" nzIcon="border-outer"></nz-avatar>
+          </div>
+          <div class="my-2 d-flex flex-column align-items-center">
+            <strong class="mt-1">{{ company?.fantasy_name }}</strong>
+            <small>{{ company?.social_reason }}</small>
+          </div>
+          <div class="my-2 d-flex flex-row align-items-center">
+            <button
+              *ngIf="mode == eLoginType.ADMIN"
+              nz-button
+              nzShape="circle"
+              class="ms-2"
+              (click)="edit(company?.id)"
+              nz-tooltip
+              nzTooltipTitle="Editar">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+        <nz-descriptions class="mt-3" nzTitle="Informações:" nzBordered nzSize="small" [nzColumn]="1" nzLayout="vertical">
+          <nz-descriptions-item nzTitle="CNPJ">
+            <div class="w-100 text-center">{{ company?.cnpj }}</div>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Inscrição Estadual">
+            <div class="w-100 text-center">{{ company?.state_registration }}</div>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Email">
+            <div class="w-100 text-center">{{ company?.email }}</div>
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Telefone">
+            <div class="w-100 text-center">{{ company?.phone }}</div>
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </nz-card>
+    </div>
+
+    <div class="d-flex flex-column flex-grow-1 ps-0 ps-md-2 pt-2 pt-md-0" nz-col [nzSpan]="24" [nzMd]="16" [nzXl]="18">
+      <ng-container *ngIf="mode == eLoginType.ADMIN; else detailsTpl">
+        <div class="card p-0 mb-2">
+          <ul nz-menu nzMode="horizontal">
+            <li nz-menu-item routerLink="./" nzMatchRouter nzMatchRouterExact>Informações</li>
+            <li nz-menu-item routerLink="./users" nzMatchRouter>convites</li>
+          </ul>
+        </div>
+
+        <router-outlet></router-outlet>
+      </ng-container>
+      <ng-template #detailsTpl>
+        <app-details-tab></app-details-tab>
+      </ng-template>
+    </div>
+  </div>
+</nz-spin>
+
+<ng-template #emptyTemplate>
+  <nz-empty></nz-empty>
+</ng-template>

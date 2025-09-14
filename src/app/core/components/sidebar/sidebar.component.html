@@ -1,0 +1,22 @@
+<div class="sidebar-bg w-100 h-100 pt-2">
+  <perfect-scrollbar class="w-100 h-100 pt-1 pr-1">
+    <ul nz-menu nzMode="inline" class="w-100">
+      <ng-container *ngTemplateOutlet="menuChildren; context: { children: menus?.rows }"></ng-container>
+
+      <ng-template #menuChildren let-children="children">
+        <ng-container *ngFor="let _menu of children">
+          <li nz-menu-item *ngIf="!_menu.children" nzMatchRouter [nzMatchRouterExact]="_menu.url === '/'">
+            <a [routerLink]="_menu.url">{{ _menu.title }}</a>
+          </li>
+
+          <li nz-submenu *ngIf="_menu.children" nzMatchRouter>
+            <span title [routerLink]="_menu.url">{{ _menu.title }}</span>
+            <ul>
+              <ng-container *ngTemplateOutlet="menuChildren; context: { children: _menu.children }"> </ng-container>
+            </ul>
+          </li>
+        </ng-container>
+      </ng-template>
+    </ul>
+  </perfect-scrollbar>
+</div>

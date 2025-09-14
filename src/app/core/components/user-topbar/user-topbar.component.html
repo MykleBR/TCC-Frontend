@@ -1,0 +1,50 @@
+<div class="d-flex flex-row align-items-center">
+  <button
+    nz-button
+    class="me-2"
+    nzType="text"
+    nz-dropdown
+    nzTrigger="click"
+    [nzDropdownMenu]="notificationDropdown"
+    nzPlacement="bottomRight">
+    <nz-badge [nzCount]="notifications?.length" nz-tooltip="Notificações">
+      <i class="fas fa-bell"></i>
+    </nz-badge>
+  </button>
+
+  <nz-dropdown-menu #notificationDropdown="nzDropdownMenu">
+    <nz-empty
+      class="p-3"
+      nzTitle="Notificações"
+      [nzNotFoundContent]="'Sem notificações'">
+    </nz-empty>
+    <ng-template #notificationsTpl>
+      <nz-list nzBordered>
+        <nz-list-item *ngFor="let notification of notifications">
+          <span nz-typography><mark>[ITEM]</mark></span>
+          {{ notification }}
+        </nz-list-item>
+      </nz-list>
+    </ng-template>
+  </nz-dropdown-menu>
+
+  <nz-avatar
+    class="clickable me-3"
+    [nzSize]="48"
+    nzIcon="border-outer"
+    nz-dropdown
+    nzTrigger="click"
+    [nzDropdownMenu]="menu"
+    nzPlacement="bottomRight"
+    [nzSrc]="images?.count ? images?.rows[0]?.url : ''"
+    nz-tooltip="Perfil do usuário">
+  </nz-avatar>
+
+  <nz-dropdown-menu #menu="nzDropdownMenu">
+    <ul nz-menu>
+      <li class="px-2 py-1" *ngIf="name">{{ name | titlecase }}</li>
+      <li nz-menu-item nzType="text" class="w-100" routerLink="/profile">Perfil</li>
+      <li nz-menu-item nzType="text" class="w-100" (click)="logout()">Logout</li>
+    </ul>
+  </nz-dropdown-menu>
+</div>

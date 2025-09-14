@@ -1,0 +1,41 @@
+app-base-layout {
+  height: 100%;
+}
+
+.ant-layout-header {
+  padding: 0;
+}
+
+nz-header {
+  z-index: 10;
+  -webkit-box-shadow: 0px 10px 30px 0px rgba(82, 63, 105, 0.08);
+  box-shadow: 0px 10px 30px 0px rgba(82, 63, 105, 0.08);
+}
+
+.content-container {
+  height: 100%;
+}
+
+.message-container {
+  padding: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+  background-color: #e0e0e0;
+  font-size: 14px;
+
+  div {
+    max-width: calc(85% - 110px);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  &.warning {
+    background-color: #ffa726;
+  }
+
+  &.error {
+    background-color: #e53935;
+    color: white;
+  }
+}

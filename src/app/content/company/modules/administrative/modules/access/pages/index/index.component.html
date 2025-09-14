@@ -1,0 +1,15 @@
+<!-- src/app/content/company/modules/admin/modules/access/pages/index/index.component.html -->
+<nz-card class="card w-100">
+  <h5>Permissões</h5>
+
+  <div class="w-100">
+    <p>Configurações para permissões de grupos e usuários.</p>
+  </div>
+
+  <ul nz-menu nzMode="horizontal">
+    <li nz-menu-item [routerLink]="[BASE_PATH, 'groups']" nzMatchRouter>Grupos</li>
+    <li nz-menu-item [routerLink]="[BASE_PATH, 'users']" nzMatchRouter>Usuários</li>
+  </ul>
+
+  <router-outlet></router-outlet>
+</nz-card>

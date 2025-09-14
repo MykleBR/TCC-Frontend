@@ -1,0 +1,36 @@
+@import './button.less';
+@import './card.less';
+@import './checkbox.less';
+@import './collapse.less';
+@import './comment.less';
+@import './divider.less';
+@import './form.less';
+@import './icon.less';
+@import './list.less';
+@import './menu.less';
+@import './radio.less';
+@import './segmented.less';
+@import './tabs.less';
+@import './tag.less';
+@import './transfer.less';
+@import './table.less';
+
+.square-box {
+  position: relative;
+  width: 50%;
+  overflow: hidden;
+
+  &:before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+  }
+
+  & > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+}

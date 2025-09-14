@@ -1,0 +1,39 @@
+<div class="company-select-container">
+  <h5 class="mb-3">Selecione o escritório</h5>
+
+  <nz-spin [nzSpinning]="loading['companies'] || loading['submiting']">
+    <form nz-form [formGroup]="formGroup" nzLayout="vertical">
+      <nz-form-item *ngIf="companies?.rows?.length > 0">
+        <nz-form-label for="id_company">Escritório</nz-form-label>
+        <nz-form-control [nzErrorTip]="errorTpl">
+          <nz-select
+            id="id_company"
+            nzPlaceHolder="Selecione um escritório"
+            class="w-100"
+            formControlName="id_company">
+            <nz-option
+              *ngFor="let company of companies?.rows"
+              [nzValue]="company.id"
+              [nzLabel]="company.fantasy_name">
+            </nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <div class="d-flex justify-content-end mt-4">
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="!formGroup.valid"
+          [nzLoading]="loading['submiting']"
+          (click)="next()">
+          Acessar
+        </button>
+      </div>
+    </form>
+
+    <ng-template #errorTpl let-control>
+      {{ errorService.getValidationMessage(control) }}
+    </ng-template>
+  </nz-spin>
+</div>

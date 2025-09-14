@@ -1,0 +1,10 @@
+.ant-tabs-card {
+  .ant-tabs-nav {
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+.ant-tabs-left > .ant-tabs-content-holder > .ant-tabs-content > .ant-tabs-tabpane,
+.ant-tabs-left > div > .ant-tabs-content-holder > .ant-tabs-content > .ant-tabs-tabpane {
+  padding-left: 12px;
+}

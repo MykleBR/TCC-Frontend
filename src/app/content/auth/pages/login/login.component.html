@@ -1,0 +1,124 @@
+<div class="login-wrapper">
+  <div class="login-left">
+    <!-- Substitua o src abaixo pela sua imagem real -->
+    <img src="/assets/img/logo-h-white.png" alt="Imagem ilustrativa" />
+  </div>
+
+  <div class="login-right">
+    <nz-card class="login-card" nzTitle="Entrar">
+      <nz-tabset class="no-nav" nzSize="large" #tabset [nzSelectedIndex]="tabIndex" (nzSelectChange)="goTo($event.index)">
+        <!-- username -->
+        <nz-tab>
+          <form nz-form nzLayout="vertical" (keydown.enter)="next()">
+            <nz-form-item>
+              <nz-form-label nzFor="username">Username</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input placeholder="Username" [formControl]="usernameForm" id="username" />
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+          <div class="w-100 d-flex justify-content-end button-container">
+            <button
+              nz-button
+              nzType="primary"
+              (click)="next()"
+              [disabled]="!usernameForm.valid"
+              [nzLoading]="loading['next']">
+              Próximo
+            </button>
+          </div>
+
+          <nz-divider class="dark"></nz-divider>
+
+          <!-- Botão google -->
+          <app-google-auth
+            text="signup_with"
+            (handleCredentialResponse)="handleCredentialResponse($event)"></app-google-auth>
+        </nz-tab>
+
+        <!-- password -->
+        <nz-tab>
+          <form nz-form nzLayout="vertical" (keydown.enter)="captchaElem.execute()">
+            <nz-form-item>
+              <nz-form-label nzFor="password">Senha</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input type="password" placeholder="Senha" [formControl]="passwordForm" id="password" />
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+          <button class="d-flex mx-auto" (click)="openRecoverModal()" nz-button nzType="link">Esqueceu sua senha?</button>
+          <div class="d-flex flex-row justify-content-between mt-2">
+            <button nz-button nzType="text" (click)="previous()" *ngIf="tabIndex > 0">Anterior</button>
+            <button
+              nz-button
+              nzType="primary"
+              (click)="captchaElem.execute()"
+              *ngIf="tabIndex == tabStatus['PASSWORD_IDX']"
+              [nzLoading]="loading['login']"
+              [disabled]="!usernameForm.valid || !passwordForm.valid">
+              Entrar
+            </button>
+          </div>
+        </nz-tab>
+
+        <nz-tab>
+          <form nz-form nzLayout="vertical" (keydown.enter)="next()">
+            <nz-form-item>
+              <nz-form-label nzFor="username">Receber Código em:</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <nz-radio-group [formControl]="modeForm">
+                  <label nz-radio nzValue="EMAIL">E-mail - {{ checked_username.email }}</label>
+                </nz-radio-group>
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+
+          <div class="d-flex flex-row justify-content-between mt-2">
+            <button nz-button nzType="text" (click)="previous()" *ngIf="tabIndex > 0">Anterior</button>
+            <button nz-button nzType="primary" (click)="next()" [disabled]="!modeForm.valid" [nzLoading]="loading['next']">
+              Próximo
+            </button>
+          </div>
+        </nz-tab>
+
+        <nz-tab>
+          <nz-form nz-form nzLayout="vertical" (keydown.enter)="next()">
+            <nz-form-item>
+              <nz-form-label nzFor="code">Código de Confirmação</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <nz-input-group nzSearch nzSize="default" [nzAddOnAfter]="suffixButton">
+                  <input nz-input type="text" placeholder="Código de Confirmação" [formControl]="codeForm" id="code" />
+                </nz-input-group>
+                <ng-template #suffixButton>
+                  <div [counter]="expiration" (value)="_expiration = $event" (done)="checkExpiration()">
+                    <button
+                      nz-button
+                      nzType="default"
+                      [disabled]="expiration > 0"
+                      nzSize="small"
+                      nzSearch
+                      (click)="resendCode()">
+                      {{ expiration > 0 ? (_expiration ) : 'Reenviar' }}
+                    </button>
+                  </div>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-form>
+
+          <div class="d-flex flex-row justify-content-between mt-2">
+            <button nz-button nzType="text" (click)="previous()" *ngIf="tabIndex > 0">Anterior</button>
+            <button nz-button nzType="primary" (click)="next()" [disabled]="!modeForm.valid" [nzLoading]="loading['next']">
+              Próximo
+            </button>
+          </div>
+        </nz-tab>
+      </nz-tabset>
+    </nz-card>
+  </div>
+</div>
+
+<re-captcha id="login" #captchaElem (resolved)="login($event)"></re-captcha>
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

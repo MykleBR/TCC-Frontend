@@ -1,0 +1,16 @@
+<!-- src/app/content/admin/modules/company/pages/index/index.component.html -->
+
+<div class="card p-0 mb-2" *ngIf="menus?.length > 1">
+  <ul nz-menu nzMode="horizontal">
+    <li
+      nz-menu-item
+      *ngFor="let menu of menus"
+      [routerLink]="menu.url"
+      nzMatchRouter
+      [nzMatchRouterExact]="menu.url === './'">
+      <span translate>{{ menu.name }}</span>
+    </li>
+  </ul>
+</div>
+
+<router-outlet></router-outlet>

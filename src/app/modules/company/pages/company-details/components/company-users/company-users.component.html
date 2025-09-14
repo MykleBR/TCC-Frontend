@@ -1,0 +1,95 @@
+<!-- src/app/modules/company/pages/company-details/components/company-users/company-users.component.html -->
+<nz-card class="card">
+  <form [formGroup]="filterForm" class="w-100 d-flex flex-row">
+    <nz-input-group [nzPrefix]="prefixIconSearch">
+      <input type="text" nz-input placeholder="Procurar..." formControlName="search" />
+    </nz-input-group>
+
+    <ng-template #prefixIconSearch>
+      <i class="fas fa-search"></i>
+    </ng-template>
+  </form>
+
+  <nz-table
+    #basicTable
+    nzSize="small"
+    [nzData]="data?.rows"
+    [nzFrontPagination]="false"
+    [(nzPageIndex)]="pageIdx"
+    [nzTotal]="data?.count"
+    [nzShowQuickJumper]="data?.count > 100"
+    [nzPageSize]="pageSize"
+    (nzPageIndexChange)="loadData()"
+    class="mt-3"
+    [nzLoading]="loading['data']">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="text-center">
+          <div class="d-flex flex-row justify-content-center">
+            <div
+              class="d-flex flex-row align-items-center justify-content-center"
+              nz-popover
+              [nzPopoverContent]="statusPopoverTpl"
+              nzPopoverPlacement="bottom">
+              <span class="me-2">Status</span>
+              <i nz-icon nzType="info-circle" nzTheme="fill"></i>
+            </div>
+          </div>
+
+          <ng-template #statusPopoverTpl>
+            <div class="d-flex flex-column">
+              <div *ngFor="let state of userStatus" class="d-flex flex-row align-items-center">
+                <div
+                  class="me-1 ant-tag-{{ state.color }}"
+                  style="width: 16px; height: 16px; border-radius: 8px; border: solid 1px"></div>
+                <span>{{ state.name }}</span>
+              </div>
+            </div>
+          </ng-template>
+        </th>
+        <th class="text-end"></th>
+      </tr>
+    </thead>
+    <button nz-button nzType="primary" nzShape="circle" class="btn-1 btn-top-right" (click)="edit()">
+      
+      <i class="fas fa-plus"></i>
+    </button>
+    <tbody>
+      <tr *ngFor="let data of basicTable.data" class="clickable">
+        <td>
+          <div class="d-flex flex-column">
+            <ng-container *ngIf="data.id as person">
+              <strong>{{ data.name }}</strong>
+            </ng-container>
+            <small>{{ data.email }}</small>
+          </div>
+        </td>
+          <td class="text-center">
+          </td>
+          <td class="text-end">
+            <button
+              class="ms-2"
+              nz-button
+              nzShape="circle"
+              [nzLoading]="loading['resend_' + data.id]"
+              (click)="resendInvite(data.id)">
+              <i nz-icon nzType="mail"></i>
+            </button>
+            <button class="ms-2" nz-button nzShape="circle" nzType="primary" (click)="edit(data.id)">
+              <i nz-icon nzType="edit"></i>
+            </button>
+            <button
+              class="ms-2"
+              nz-button
+              nzShape="circle"
+              nzDanger
+              (click)="destroy(data.id)"
+              [nzLoading]="loading['delete_user' + data.id]">
+              <i nz-icon nzType="delete"></i>
+            </button>
+          </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

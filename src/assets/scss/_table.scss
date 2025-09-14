@@ -1,0 +1,7 @@
+table {
+  &.striped {
+    tr:nth-child(even) {
+      background-color: #f3f2f2;
+    }
+  }
+}

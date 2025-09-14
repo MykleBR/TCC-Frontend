@@ -1,0 +1,6 @@
+<div class="card p-0 mb-2">
+  <ul nz-menu nzMode="horizontal">
+    <li nz-menu-item *ngFor="let menu of menus" [routerLink]="menu.url" nzMatchRouter>{{ menu.name }}</li>
+  </ul>
+</div>
+<router-outlet></router-outlet>

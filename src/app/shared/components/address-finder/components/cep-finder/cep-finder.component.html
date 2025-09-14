@@ -1,0 +1,64 @@
+<form nz-form [formGroup]="addressForm" nzLayout="vertical">
+  <!-- street: [null, null], -->
+  <nz-form-item class="d-flex flex-fill">
+    <nz-form-label nzFor="street">Logradouro</nz-form-label>
+    <nz-form-control>
+      <input nz-input name="street" id="street" placeholder="Logradouro" formControlName="street" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <!-- city: [null, null], -->
+  <nz-form-item class="d-flex flex-grow">
+    <nz-form-label nzFor="id_city">Cidade</nz-form-label>
+    <nz-form-control>
+      <div class="d-flex flex-row">
+        <nz-select
+          nzPlaceHolder="Cidade"
+          nzAllowClear
+          nzShowSearch
+          nzServerSearch
+          formControlName="id_city"
+          (nzOnSearch)="searchCities($event)">
+          <ng-container *ngFor="let city of cities?.rows">
+            <nz-option
+              *ngIf="!loading['cities_search']"
+              [nzValue]="city.id"
+              [nzLabel]="city.name + ' (' + (city.state?.acronym | uppercase) + ')'"></nz-option>
+          </ng-container>
+          <nz-option *ngIf="loading['cities_search']" nzDisabled nzCustomContent>
+            <i nz-icon nzType="loading" class="loading-icon"></i> Carregando...
+          </nz-option>
+        </nz-select>
+      </div>
+    </nz-form-control>
+  </nz-form-item>
+</form>
+
+<div class="d-flex flex-row justify-content-end mt-2">
+  <button
+    class="ms-2"
+    nz-button
+    nzType="primary"
+    (click)="search()"
+    [nzLoading]="loading['save']"
+    [disabled]="!addressForm.valid">
+    Buscar
+  </button>
+</div>
+
+<nz-list nzItemLayout="horizontal" [nzLoading]="loading['cities_search']">
+  <nz-list-item *ngFor="let address of addresses">
+    <div class="w-100 d-flex flex-column">
+      <strong>{{ address.street }}</strong>
+      <span>{{ address.district }} - CEP: {{ address.postal_code }}</span>
+    </div>
+    <button nz-button nzType="primary" (click)="choose(address)">
+      <i nz-icon nzType="check"></i>
+    </button>
+  </nz-list-item>
+  <nz-list-empty *ngIf="addresses.length === 0"></nz-list-empty>
+</nz-list>
+
+<div class="d-flex flex-row justify-content-end mt-2">
+  <button class="ms-2" nz-button nzType="default" (click)="close()">Cancelar</button>
+</div>

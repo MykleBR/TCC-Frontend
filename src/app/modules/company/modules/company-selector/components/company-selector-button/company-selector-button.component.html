@@ -1,0 +1,12 @@
+<!-- src/app/modules/company/modules/company-selector/components/company-selector-button/company-selector-button.component.html -->
+<div class="p-2">
+  <nz-card class="card w-100 d-flex flex-column small">
+    <div class="d-flex flex-row align-items-center mb-2">
+      <nz-avatar class="far fa-building me-2" [nzSize]="36"></nz-avatar>
+      <div class="company-desc d-flex flex-column">
+        <strong class="title" [title]="company?.fantasy_name">{{ company?.fantasy_name }}</strong>
+        <small>{{ company?.cnpj }}</small>
+      </div>
+    </div>
+  </nz-card>
+</div>

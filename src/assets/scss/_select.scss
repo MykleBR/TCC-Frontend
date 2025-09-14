@@ -1,0 +1,13 @@
+.no-searcher {
+  .ant-select-selector {
+    .ant-select-selection-search {
+      display: none;
+    }
+
+    & > *:last-child {
+      &::after {
+        content: none;
+      }
+    }
+  }
+}

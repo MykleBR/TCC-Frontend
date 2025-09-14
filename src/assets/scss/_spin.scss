@@ -1,0 +1,13 @@
+nz-spin {
+  &.w-100 {
+    .ant-spin-container {
+      width: 100%;
+    }
+  }
+
+  &.h-100 {
+    .ant-spin-container {
+      height: 100%;
+    }
+  }
+}

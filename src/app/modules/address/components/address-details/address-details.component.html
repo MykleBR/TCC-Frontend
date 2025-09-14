@@ -1,0 +1,48 @@
+<nz-spin [nzSpinning]="loading['data']">
+  <nz-card class="card mb-2">
+    <div class="d-flex w-100 flex-column flex-md-row align-items-end gap-2">
+      <nz-descriptions class="w-100" nzTitle="Endereço" nzLayout="vertical" nzBordered nzSize="small">
+        <nz-descriptions-item nzTitle="CEP">
+          {{ address?.postal_code ? (address.postal_code ) : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Cidade">
+          {{ address?.city ? address.city + ' (' + address.state + ')' : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Bairro">
+          {{ address?.district ? address.district : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Logradouro">
+          {{ address?.street ? address.street : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Número">
+          {{ address?.number ? address.number : '-' }}
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Complemento">
+          {{ address?.complement ? address.complement : '-' }}
+        </nz-descriptions-item>
+      </nz-descriptions>
+
+      <div class="w-100 map-div w-md-33">
+        <button
+          nz-button
+          nzType="primary"
+          class="btn-map"
+          nzSize="large"
+          nzShape="circle"
+          [disabled]="!address?.center"
+          nz-tooltip
+          [nzTooltipTitle]="editable ? 'Editar Ponto no Mapa' : 'Visualizar Ponto no Mapa'"
+          (click)="openMap()">
+          <i class="fas fa-expand"></i>
+        </button>
+        <app-map-base
+          height="235px"
+          class="clickable map"
+          [controlsEnabled]="false"
+          [zoomControl]="false"
+          (mapChange)="onMapChange($event)">
+        </app-map-base>
+      </div>
+    </div>
+  </nz-card>
+</nz-spin>

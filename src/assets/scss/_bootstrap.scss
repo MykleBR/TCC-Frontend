@@ -1,0 +1,43 @@
+$secondary: rgb(216, 67, 21);
+$link-decoration: none;
+
+$small-font-size: 80%;
+
+@import 'node_modules/bootstrap/scss/bootstrap.scss';
+
+h6,
+.h6 {
+  font-weight: 900;
+}
+
+.w-md- {
+  &50 {
+    @media screen and (min-width: 768px) {
+      width: 50% !important;
+    }
+  }
+
+  &33 {
+    @media screen and (min-width: 768px) {
+      width: 33.33% !important;
+    }
+  }
+}
+
+.mt- {
+  &n1 {
+    margin-top: -0.25rem;
+  }
+  &n2 {
+    margin-top: -0.5rem;
+  }
+  &n3 {
+    margin-top: -1rem;
+  }
+  &n4 {
+    margin-top: -1.5rem;
+  }
+  &n5 {
+    margin-top: -3rem;
+  }
+}

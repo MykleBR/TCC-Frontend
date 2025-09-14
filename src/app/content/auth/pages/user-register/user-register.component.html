@@ -1,0 +1,144 @@
+<nz-card class="card dark login-container" style="max-height: 90vh; overflow-y: auto">
+  <div class="d-flex w-100 align-items-center mb-2">
+    <img
+      [src]="google_account ? '/assets/img/google-icon.svg' : '/assets/favicon.png'"
+      style="height: 32px; width: 32px"
+      class="me-2"
+    />
+    <h5 class="m-0">{{ google_account ? 'Cadastro via Google' : 'Cadastro de Usuário' }}</h5>
+  </div>
+
+  <nz-divider class="dark"></nz-divider>
+
+  <nz-spin [nzSpinning]="loading['google'] || loading['invite']">
+    <nz-alert
+      *ngIf="person_exists"
+      nzType="warning"
+      [nzMessage]="warningmesageTPL"
+      nzShowIcon
+      class="mb-3"
+    ></nz-alert>
+
+    <ng-template #warningmesageTPL>
+      Por favor, forneça o e-mail associado ao cadastro do escritório:
+      <br />
+      <strong>{{ maskedEmail }}</strong>
+    </ng-template>
+
+    <!-- ABAS -->
+    <nz-tabset nzType="line" class="mb-3">
+      <!-- ABA 1: Dados do Usuário -->
+      <nz-tab nzTitle="Usuário">
+        <form nz-form [formGroup]="userForm" nzLayout="vertical">
+          <nz-form-item>
+            <nz-form-label>Usuário</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="Usuário" formControlName="username" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Email</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="email@exemplo.com" formControlName="email" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <ng-container *ngIf="!google_account">
+            <nz-form-item>
+              <nz-form-label>Senha</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input type="password" placeholder="Senha" formControlName="password" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label>Confirmação de Senha</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input type="password" placeholder="Confirme a senha" formControlName="passwordConfirmation" />
+              </nz-form-control>
+            </nz-form-item>
+          </ng-container>
+        </form>
+      </nz-tab>
+
+      <!-- ABA 2: Dados Pessoais -->
+      <nz-tab nzTitle="Pessoa">
+        <form nz-form [formGroup]="personForm" nzLayout="vertical">
+          <nz-form-item>
+            <nz-form-label>Nome Completo</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="Nome completo" formControlName="name" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>CPF</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="000.000.000-00" formControlName="cpf" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Telefone</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="(00) 00000-0000" formControlName="phone" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Data de Nascimento</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input type="date" formControlName="birthday" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Gênero</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <nz-select formControlName="gender" placeholder="Selecione o gênero">
+                <nz-option nzValue="M" nzLabel="Masculino"></nz-option>
+                <nz-option nzValue="F" nzLabel="Feminino"></nz-option>
+                <nz-option nzValue="O" nzLabel="Outro"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Nacionalidade</nz-form-label>
+            <nz-form-control [nzErrorTip]="errorTpl">
+              <input nz-input placeholder="Brasileiro(a)" formControlName="nationality" />
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+      </nz-tab>
+    </nz-tabset>
+
+    <!-- BOTÕES FINAIS -->
+    <div class="d-flex flex-row justify-content-between mt-2">
+      <button nz-button nzType="text" routerLink="/auth/login">Voltar</button>
+      <button
+        nz-button
+        nzType="primary"
+        [nzLoading]="loading['next']"
+        (click)="create()"
+        [disabled]="
+          !userForm.valid || !personForm.valid || loading['google'] || loading['invite']
+        "
+      >
+        {{ google_account ? 'Cadastrar com Google' : 'Cadastrar' }}
+      </button>
+    </div>
+
+    <!-- LOGIN COM GOOGLE -->
+    <ng-container *ngIf="!google_account">
+      <nz-divider class="dark"></nz-divider>
+      <app-google-auth text="signin_with" (handleCredentialResponse)="handleCredentialResponse($event)">
+      </app-google-auth>
+    </ng-container>
+  </nz-spin>
+</nz-card>
+
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

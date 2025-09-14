@@ -1,0 +1,26 @@
+nz-modal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .ant-modal {
+    max-width: 95vw;
+    max-height: 95vh;
+    margin: 2.5vh auto;
+    top: 0 !important;
+
+    @media screen and (min-width: 992px) {
+      width: 700px !important;
+      max-width: 800px;
+    }
+
+    @media screen and (min-width: 1500px) {
+      width: 800px !important;
+      max-width: 1280px;
+    }
+
+    &.auto-width {
+      width: auto !important;
+    }
+  }
+}

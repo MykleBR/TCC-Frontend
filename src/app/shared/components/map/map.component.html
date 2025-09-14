@@ -1,0 +1,6 @@
+<div #mapDiv
+  leaflet
+  [leafletOptions]="options"
+  style="height: 500px; width: 100%; display: block; position: relative; overflow: hidden;"
+  (leafletMapReady)="onMapReady($event)">
+</div>

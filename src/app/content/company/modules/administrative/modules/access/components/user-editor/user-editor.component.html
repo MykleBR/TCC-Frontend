@@ -1,0 +1,149 @@
+<!-- src/app/content/company/modules/admin/modules/access/components/user-editor/user-editor.component.html -->
+<nz-spin [nzSpinning]="loading['data']">
+  <nz-tabset #tabset [(nzSelectedIndex)]="tabIndex" nzLinkRouter>
+    <!-- Descrição -->
+    <nz-tab #tab0>
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ tabmodal: getTabIdx(tabset.allTabs, tab0) }"
+        queryParamsHandling="merge">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Perfil
+      </a>
+
+      <form nz-form [formGroup]="userForm" nzLayout="vertical">
+        <div class="w-100 mt-2">
+            <!-- Campos para novo usuário -->
+            <nz-form-item>
+              <nz-form-label nzFor="name">Nome</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input name="name" id="name" placeholder="Name" formControlName="name" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label nzFor="email">E-mail</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <input nz-input name="email" type="email" id="email" placeholder="Email" formControlName="email" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label nzFor="person_type">Tipo de Pessoa</nz-form-label>
+              <nz-form-control [nzErrorTip]="errorTpl">
+                <nz-select nzPlaceHolder="Tipo de Pessoa" formControlName="person_type" id="person_type">
+                  <nz-option *ngFor="let type of person_types" [nzValue]="type.key" [nzLabel]="type.value"> </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label nzFor="groups">Grupos</nz-form-label>
+          <nz-form-control [nzErrorTip]="errorTpl">
+            <nz-select
+              nzPlaceHolder="Grupos"
+              nzMode="multiple"
+              nzAllowClear
+              nzShowSearch
+              nzServerSearch
+              formControlName="groups"
+              (nzOnSearch)="searchGroups($event)"
+              id="groups"
+              [compareWith]="cmpId">
+              <ng-container *ngFor="let group of groups?.rows">
+                <nz-option *ngIf="!loading['groups_search']" [nzValue]="group" [nzLabel]="group.name"> </nz-option>
+              </ng-container>
+              <nz-option *ngIf="loading['groups_search']" nzDisabled nzCustomContent>
+                <i nz-icon nzType="loading" class="loading-icon"></i> Carregando...
+              </nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item *ngIf="mode == 'admin'">
+          <nz-form-label nzFor="is_owner">é proprietário</nz-form-label>
+          <nz-form-control [nzErrorTip]="errorTpl">
+            <nz-switch formControlName="is_owner" id="is_owner"></nz-switch>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </nz-tab>
+
+    <nz-tab #tab1 [nzDisabled]="!userForm.valid">
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ tabmodal: getTabIdx(tabset.allTabs, tab1) }"
+        queryParamsHandling="merge">
+        <i nz-icon nzType="safety" nzTheme="outline"></i>Confirmação
+      </a>
+
+      <div class="w-100">
+        <h6 class="font-size-18 mb-2 mt-1">Perfil</h6>
+        <table class="w-100 striped">>
+          <tr>
+            <td>Name</td>
+            <td class="text-end">
+              <strong>{{ userForm?.value?.name }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td class="text-end">
+              <strong>{{ userForm?.value?.email }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Tipo de Pessoa</td>
+            <td class="text-end">
+              <strong>{{ userForm?.value?.person_type }}</strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="w-100">
+        <h6 class="font-size-18 mb-2 mt-1">Grupos</h6>
+        <table class="w-100 striped">
+          <tr>
+            <td>Nome</td>
+          </tr>
+          <tr>
+            <td class="text-end">
+              <span class="d-flex flex-column">
+                <strong *ngFor="let group of userForm.value.groups">{{ group.name }}</strong>
+              </span>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+
+  <div *nzModalFooter class="d-flex flex-row justify-content-between mt-2">
+    <button nz-button nzType="default" (click)="close()" *ngIf="tabIndex == 0">Cancelar</button>
+    <button nz-button nzType="default" (click)="goTo(tabIndex - 1)" *ngIf="tabIndex > 0">Anterior</button>
+    <button
+      class="ms-2"
+      nz-button
+      nzType="primary"
+      (click)="save()"
+      *ngIf="tabIndex == tabset.allTabs?.length - 1; else nextTemplate"
+      [nzLoading]="loading['save']"
+      [disabled]="!isValid(tabset.allTabs?.length)">
+      Salvar
+    </button>
+    <ng-template #nextTemplate>
+      <button class="ms-2" nz-button nzType="primary" (click)="next()">Próximo</button>
+    </ng-template>
+  </div>
+</nz-spin>
+
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

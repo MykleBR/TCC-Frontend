@@ -1,0 +1,13 @@
+.card {
+  background-color: var(--ant-primary-7);
+  color: white !important;
+
+  width: 95vw;
+  max-width: 450px;
+}
+
+.button-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

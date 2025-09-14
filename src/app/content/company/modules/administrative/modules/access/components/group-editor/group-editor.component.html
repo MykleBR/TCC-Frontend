@@ -1,0 +1,197 @@
+<!-- src/app/content/company/modules/admin/modules/access/components/group-editor/group-editor.component.html -->
+<nz-spin [nzSpinning]="loading['data'] || loading['save']">
+  <nz-tabset #tabset [(nzSelectedIndex)]="tabIndex" nzLinkRouter>
+    <!-- Detalhes -->
+    <nz-tab #tab0>
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ tabmodal: getTabIdx(tabset.allTabs, tab0) }"
+        queryParamsHandling="merge">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Detalhes
+      </a>
+
+      <form nz-form [formGroup]="groupForm" nzLayout="vertical">
+        <nz-form-item>
+          <nz-form-label nzFor="name">Nome</nz-form-label>
+          <nz-form-control [nzErrorTip]="errorTpl">
+            <input nz-input name="name" id="name" placeholder="Digite o nome do grupo" formControlName="name" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="name">Responsável pelo grupo</nz-form-label>
+          <nz-form-control [nzErrorTip]="errorTpl">
+            <nz-select
+              id="id_user"
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Responsável pelo grupo"
+              formControlName="id_user">
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </nz-tab>
+    <!-- Permissões -->
+    <nz-tab #tab1 [nzDisabled]="!groupForm.valid">
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ tabmodal: getTabIdx(tabset.allTabs, tab1) }"
+        queryParamsHandling="merge">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Permissões
+      </a>
+      <ng-container *ngFor="let group of groupedPermissions">
+        <div class="w-100 d-flex flex-row justify-content-between mt-3">
+          <strong class="mb-2">{{ group.name }}</strong>
+          <nz-switch
+            *ngIf="group.id !== 'default'"
+            [(ngModel)]="valPermission[group.id][ePermissionBin.grp_ACCESS]"
+            nz-tooltip
+            nzTooltipTitle="{{
+              valPermission[group.id][ePermissionBin.grp_ACCESS] ? 'Desabilitar' : 'Habilitar'
+            }} grupo de permissões"
+            nzTooltipPlacement="left">
+          </nz-switch>
+        </div>
+        <div class="w-100">
+    
+            <ng-container *ngFor="let permGroup of group.permissions | keyvalue">
+              <table class="w-100 mb-2 striped">
+                <thead>
+                  <tr>
+                    <th><strong>{{ getPermissionTypeName(permGroup.key) }}</strong></th>
+                    
+                    <!-- SCREEN -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.SCREEN">
+                      <th class="text-center"><i class="far fa-plus-square" nz-tooltip nzTooltipTitle="Inserir"></i></th>
+                      <th class="text-center"><i class="fas fa-eye" nz-tooltip nzTooltipTitle="Consultar"></i></th>
+                      <th class="text-center"><i class="fas fa-pen" nz-tooltip nzTooltipTitle="Atualizar"></i></th>
+                      <th class="text-center"><i class="fas fa-trash-alt" nz-tooltip nzTooltipTitle="Remover"></i></th>
+                    </ng-container>
+            
+                    <!-- REPORT -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.REPORT">
+                      <th class="text-center"><i class="fas fa-eye" nz-tooltip nzTooltipTitle="Visualizar"></i></th>
+                      <th class="text-center"><i class="fas fa-print" nz-tooltip nzTooltipTitle="Imprimir"></i></th>
+                    </ng-container>
+            
+                    <!-- OPERATION -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.OPERATION">
+                      <th class="text-center"><i class="far fa-play-circle" nz-tooltip nzTooltipTitle="Executar"></i></th>
+                    </ng-container>
+                  </tr>
+                </thead>
+            
+                <tbody>
+                  <tr *ngFor="let perm of permGroup.value">
+                    <td>{{ perm.key }}</td>
+            
+                    <!-- SCREEN checkboxes -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.SCREEN">
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.scr_CREATE]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.scr_READ]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.scr_UPDATE]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.scr_DELETE]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                    </ng-container>
+            
+                    <!-- REPORT checkboxes -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.REPORT">
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.rep_VIEW]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.rep_PRINT]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                    </ng-container>
+            
+                    <!-- OPERATION checkbox -->
+                    <ng-container *ngIf="permGroup.key === ePermissionType.OPERATION">
+                      <td class="text-center checkbox">
+                        <div nz-checkbox [(ngModel)]="valPermission[perm.id][ePermissionBin.opr_EXECUTE]"
+                          [nzDisabled]="group.id !== 'default' && !valPermission[group.id][ePermissionBin.grp_ACCESS]"></div>
+                      </td>
+                    </ng-container>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-container>
+        </div>
+      </ng-container>
+    </nz-tab>
+
+    <!-- Confirmação -->
+    <nz-tab #tab2 [nzDisabled]="!groupForm.valid">
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ tabmodal: getTabIdx(tabset.allTabs, tab2) }"
+        queryParamsHandling="merge">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Confirmação
+      </a>
+      <div class="w-100">
+        <h6 class="font-size-18 mb-2 mt-4">Detalhes</h6>
+        <table class="w-100 striped">
+          <tr>
+            <!-- record -->
+            <td>Nome</td>
+            <td class="text-end">
+              <strong>{{ groupForm?.value.name }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <!-- record_date -->
+            <td>Descrição</td>
+            <td class="text-end">
+              <strong>{{ groupForm?.value?.description }}</strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+
+  <div class="d-flex flex-row justify-content-between mt-2">
+    <button nz-button nzType="default" (click)="close()" *ngIf="tabIndex == 0">Cancelar</button>
+    <button nz-button nzType="default" (click)="goTo(tabIndex - 1)" *ngIf="tabIndex > 0">Anterior</button>
+    <button
+      class="ms-2"
+      nz-button
+      nzType="primary"
+      id="btn-save"
+      (click)="save()"
+      *ngIf="tabIndex == tabset.allTabs?.length - 1; else nextTemplate"
+      [nzLoading]="loading['save']"
+      [disabled]="!isValid(tabset.allTabs?.length)">
+      Salvar
+    </button>
+    <ng-template #nextTemplate>
+      <button class="ms-2" id="btn-next" nz-button nzType="primary" (click)="next()">Próximo</button>
+    </ng-template>
+  </div>
+</nz-spin>
+
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

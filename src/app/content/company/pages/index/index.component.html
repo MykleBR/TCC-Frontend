@@ -1,0 +1,12 @@
+<!-- src/app/content/company/pages/index/index.component.html -->
+<ng-container [ngSwitch]="'admin'">
+  <ng-container *ngSwitchCase="'admin'">
+    <app-admin-dashboard></app-admin-dashboard>
+  </ng-container>
+  <ng-container *ngSwitchDefault>
+    <div class="w-100 card p-3">
+      <nz-empty></nz-empty>
+    </div>
+  </ng-container>
+</ng-container>
+

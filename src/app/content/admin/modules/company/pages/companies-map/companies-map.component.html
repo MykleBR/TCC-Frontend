@@ -1,0 +1,18 @@
+<nz-spin [nzSpinning]="loading['companies']">
+  <div class="card p-2">
+    <div class="w-100 d-flex flex-row justify-content-end"></div>
+    <div class="w-100 mt-2">
+      <app-map [layers]="layers" (mapChange)="mapChange($event)" height="calc(100vh - 250px)"></app-map>
+      <div class="d-none">
+        <div #popupDetails class="popup-container">
+          <span class="h6">Escritórios</span>
+          <div class="d-flex flex-column">
+            <div *ngFor="let company of popupLot?.companies" class="d-flex flex-row">
+              -&nbsp;<span>{{ company.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nz-spin>

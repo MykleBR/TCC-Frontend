@@ -1,0 +1,35 @@
+nz-layout {
+  background-color: #000;
+}
+
+.aux-draw {
+  max-width: 280px;
+  width: 40vw;
+}
+
+.bottom-center {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+
+  img {
+    max-width: 350px;
+    width: 90vw;
+    position: relative;
+    left: -50%;
+    -webkit-filter: drop-shadow(0px 0px 1px #fff);
+    filter: drop-shadow(0px 0px 1px #fff);
+  }
+}
+
+.top-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.bottom-left {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}

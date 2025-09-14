@@ -1,0 +1,219 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700|Roboto:300,400,500,600,700');
+@import 'assets/scss/index';
+
+body {
+  font-family: Archia, Poppins, Roboto, 'sans-serif';
+  background-color: #f4f4f4;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@media print {
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: none;
+    font-size: 18px;
+    position: static;
+  }
+
+  .print-block {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-break-inside: avoid;
+
+    font-size: 18px;
+  }
+
+  @page {
+    size: a3;
+    margin: 0.35in 0.2in;
+  }
+}
+
+[id^="print-section-"] {
+  contain: strict;
+  display: table;
+}
+
+
+.ant-drawer-body {
+  overflow: hidden;
+  padding: 0;
+}
+
+.ant-menu {
+  background: transparent !important;
+}
+
+.ant-menu-sub {
+  padding: 0 0 0 10px !important;
+}
+
+.ant-menu-item-selected {
+  font-weight: bolder;
+}
+
+.btn-1 {
+  width: 52px;
+  height: 52px;
+}
+
+.btn-top-right {
+  position: absolute;
+  right: 12px;
+  top: 7px; //-36px;
+  z-index: 1000;
+}
+
+.ant-modal-body {
+  padding: 0 24px 24px 24px;
+}
+
+.right {
+  &-0 {
+    right: 0;
+  }
+
+  &-1 {
+    right: 5px;
+  }
+
+  &-2 {
+    right: 10px;
+  }
+
+  &-3 {
+    right: 15px;
+  }
+
+  &-4 {
+    right: 20px;
+  }
+}
+
+.bottom {
+  &-0 {
+    bottom: 0;
+  }
+
+  &-1 {
+    bottom: 5px;
+  }
+
+  &-2 {
+    bottom: 10px;
+  }
+
+  &-3 {
+    bottom: 15px;
+  }
+
+  &-4 {
+    bottom: 20px;
+  }
+}
+
+.clickable {
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    cursor: pointer;
+    background-color: #0001;
+  }
+}
+
+.ant-timeline-item-last > .ant-timeline-item-content {
+  min-height: auto;
+}
+
+.ant-tree {
+  .ant-tree-treenode {
+    align-items: center;
+
+    .ant-tree-switcher {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ant-tree-node-content-wrapper {
+      width: 100%;
+
+      .tree-actions {
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+
+        &.show {
+          opacity: 1;
+        }
+      }
+
+      &:hover .tree-actions {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+
+/* width */
+.scrollbar {
+  transition: color 0.5s ease-in-out;
+  color: rgba(0, 0, 0, 0);
+  overflow: scroll;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-clip: padding-box;
+  // border: 10px solid transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  box-shadow: inset 0 0 0 10px;
+}
+
+.anticon {
+  vertical-align: 0;
+}
+
+.ant-tabs-bar {
+  margin: 0 0 8px 0;
+}
+
+.h-50vh {
+  max-height: 50vh;
+}
+
+.btn-icon-bottom-left {
+  left: -5px;
+  bottom: -5px;
+  position: absolute;
+}
+
+.ps__rail-y {
+  left: unset !important;
+  right: 0 !important;
+}
+
+perfect-scrollbar {
+  &.mh-50vh {
+    max-height: 50vh !important;
+    > .ps {
+      max-height: 50vh !important;
+    }
+  }
+}

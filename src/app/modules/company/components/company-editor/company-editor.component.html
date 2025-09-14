@@ -1,0 +1,167 @@
+<nz-spin [nzSpinning]="loading['data']">
+  <nz-tabset #tabset [(nzSelectedIndex)]="tabIndex" nzLinkRouter>
+    <!-- Descrição -->
+    <nz-tab #tab0>
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ beTab: getTabIdx(tabset.allTabs, tab0) }"
+        queryParamsHandling="merge"
+        replaceUrl="true">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Instiuição
+      </a>
+      <app-details-form [formControl]="companyForm"></app-details-form>
+    </nz-tab>
+
+    <!-- Endereço -->
+    <nz-tab #tab1 [nzDisabled]="!isValid(getTabIdx(tabset.allTabs, tab1) - 1)">
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ beTab: getTabIdx(tabset.allTabs, tab1) }"
+        queryParamsHandling="merge"
+        replaceUrl="true">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Endereço
+      </a>
+      <app-address-form [formControl]="addressForm"></app-address-form>
+    </nz-tab>
+    
+    <!-- Confirmação -->
+    <nz-tab #tab2 [nzDisabled]="!isValid(getTabIdx(tabset.allTabs, tab2) - 1)">
+      <a
+        *nzTabLink
+        class="tab-link"
+        nz-tab-link
+        [routerLink]="location"
+        [queryParams]="{ beTab: getTabIdx(tabset.allTabs, tab2) }"
+        queryParamsHandling="merge"
+        replaceUrl="true">
+        <i nz-icon nzType="profile" nzTheme="outline"></i>Confirmação
+      </a>
+
+      <div class="w-100">
+        <h6 class="font-size-18 mb-2">Perfil</h6>
+
+        <table class="w-100 striped">
+          <tr>
+            <td>CNPJ</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.cnpj }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Nome</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.fantasy_name }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Razão Social</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.social_reason }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.email }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>Telefone</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.phone }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>WhatsApp</td>
+            <td class="text-end">
+              <strong>{{ companyForm?.value?.phone }}</strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="w-100">
+        <h6 class="font-size-18 mt-4 mb-2">Endereço</h6>
+
+        <table class="w-100 striped">
+          <tr>
+            <!-- street: [null, Validators.required], -->
+            <td>Logradouro</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.street }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <!-- number: [null, Validators.required], -->
+            <td>Número</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.number }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <!-- postal_code: [null, Validators.required], -->
+            <td>CEP</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.postal_code }}</strong>
+            </td>
+          </tr>
+          <tr *ngIf="addressForm?.value?.complement">
+            <!-- complement: [null, Validators.required], -->
+            <td>Complemento</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.complement }}</strong>
+            </td>
+          </tr>
+          <tr *ngIf="addressForm?.value?.reference">
+            <!-- reference: [null, Validators.required], -->
+            <td>Referência</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.reference }}</strong>
+            </td>
+          </tr>
+          <tr *ngIf="addressForm?.value?.district">
+            <!-- id_district: [null, Validators.required], -->
+            <td>Bairro</td>
+            <td class="text-end">
+              <strong>{{ addressForm?.value?.district }}</strong>
+            </td>
+          </tr>
+          <tr *ngIf="addressForm?.value?.id_city">
+            <!-- id_city: [null, Validators.required], -->
+            <td>Cidade</td>
+            <td class="text-end">
+              <strong>
+                {{ addressForm?.value?.city?.name }}/{{ addressForm?.value?.city?.state?.uf | uppercase }}
+              </strong>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+  <div class="d-flex flex-row justify-content-between mt-2">
+    <button nz-button nzType="default" (click)="close()" *ngIf="tabIndex <= 0">Cancelar</button>
+    <button nz-button nzType="default" (click)="previous()" *ngIf="tabIndex > 0">Anterior</button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="save()"
+      *ngIf="tabIndex == tabset.allTabs?.length - 1; else nextTemplate"
+      [nzLoading]="loading['save']">
+      Salvar
+    </button>
+    <ng-template #nextTemplate>
+      <button nz-button nzType="primary" (click)="next()">Próximo</button>
+    </ng-template>
+  </div>
+</nz-spin>
+
+<ng-template #errorTpl let-control>
+  {{ errorService.getValidationMessage(control) }}
+</ng-template>

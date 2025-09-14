@@ -1,0 +1,5 @@
+# Ignore artifacts:
+.angular
+dist-*
+coverage
+node_modules
